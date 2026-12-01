@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "20261126",
+  "lastUpdated": "20261201",
   "sinceYear": 2021,
   "citations": {
-    "all": 1162,
-    "since": 1069
+    "all": 1172,
+    "since": 1078
   },
   "hIndex": {
     "all": 12,
@@ -21,7 +21,7 @@
     { "year": 2022, "count": 133 },
     { "year": 2023, "count": 172 },
     { "year": 2024, "count": 236 },
-    { "year": 2025, "count": 239 },
-    { "year": 2026, "count": 193 }
+    { "year": 2025, "count": 240 },
+    { "year": 2026, "count": 200 }
   ]
 }
