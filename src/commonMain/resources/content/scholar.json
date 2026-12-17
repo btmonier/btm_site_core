@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "20261211",
+  "lastUpdated": "20261217",
   "sinceYear": 2021,
   "citations": {
-    "all": 1180,
-    "since": 1086
+    "all": 1183,
+    "since": 1089
   },
   "hIndex": {
     "all": 12,
@@ -17,11 +17,11 @@
     { "year": 2018, "count": 14 },
     { "year": 2019, "count": 25 },
     { "year": 2020, "count": 40 },
-    { "year": 2021, "count": 94 },
+    { "year": 2021, "count": 95 },
     { "year": 2022, "count": 133 },
     { "year": 2023, "count": 172 },
-    { "year": 2024, "count": 237 },
-    { "year": 2025, "count": 238 },
-    { "year": 2026, "count": 209 }
+    { "year": 2024, "count": 238 },
+    { "year": 2025, "count": 234 },
+    { "year": 2026, "count": 214 }
   ]
 }
