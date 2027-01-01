@@ -29,15 +29,31 @@ log_error <- function(msg, ...) log_msg("ERROR", msg, ...)
 
 # ---- HELPERS ----
 
+#' Desktop / Downloads folders to search.
+#' On Windows, R expands "~" to the Documents folder, so use the user profile
+#' instead. Also include ~/dl (browser download folder) and the Desktop that
+#' OneDrive may have redirected.
+default_search_dirs <- function() {
+    if (.Platform$OS.type != "windows") {
+        return(path.expand(c("~/Desktop", "~/Downloads")))
+    }
+    dirs <- file.path(Sys.getenv("USERPROFILE"), c("Desktop", "Downloads", "dl"))
+    onedrive <- Sys.getenv("OneDrive")
+    if (nzchar(onedrive)) {
+        dirs <- c(dirs, file.path(onedrive, "Desktop"))
+    }
+    dirs
+}
+
 #' Find newest matching saved Google Scholar HTML under Desktop / Downloads.
 #' Filename must contain both name phrase and "Google Scholar" (case-insensitive).
 find_saved_scholar_html <- function(
-        search_dirs = path.expand(c("~/Desktop", "~/Downloads")),
+        search_dirs = default_search_dirs(),
         name_kw = "Brandon Monier",
         scholar_kw = "Google Scholar") {
     search_dirs <- search_dirs[dir.exists(search_dirs)]
     if (length(search_dirs) == 0) {
-        log_error("Neither ~/Desktop nor ~/Downloads exists or is reachable")
+        log_error("None of the search folders exist or are reachable")
         return(NA_character_)
     }
 
@@ -48,7 +64,7 @@ find_saved_scholar_html <- function(
     html_files <- html_files[file.exists(html_files)]
     html_files <- html_files[!file.info(html_files)$isdir]
     if (length(html_files) == 0) {
-        log_error("No .html files in Desktop or Downloads")
+        log_error("No .html files in: %s", paste(search_dirs, collapse = ", "))
         return(NA_character_)
     }
 
